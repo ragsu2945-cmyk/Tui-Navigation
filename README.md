@@ -2,7 +2,23 @@
 
 A simple Python program for TUI navigation.
 
-## Usage
+## 1. Dependencies
+
+Install the required Python libraries:
+
+```bash
+pip install rich readchar
+```
+
+## 2. Importing
+
+Import TuiNavigation into your Python program:
+
+```python
+import TuiNavigation
+```
+
+## 3. Usage
 
 Usage is pretty simple. These are the arguments you pass to `TuiNavigation.Tuiprogram()`:
 
@@ -17,7 +33,7 @@ Usage is pretty simple. These are the arguments you pass to `TuiNavigation.Tuipr
 ### Example
 
 ```python
-TuiNavigation.Tuiprogram(
+Example = TuiNavigation.Tuiprogram(
     ["example1", "example2", "example3"],
     [example1_func, example2_func, example3_func],
     "bold green",
@@ -26,7 +42,7 @@ TuiNavigation.Tuiprogram(
 )
 ```
 
-## Running the navigation
+### Running the navigation
 
 To run it, use:
 
@@ -34,7 +50,7 @@ To run it, use:
 Example.navigation()
 ```
 
-## Exiting
+### Exiting
 
 To exit, make a function that returns `True`:
 
