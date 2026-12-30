@@ -58,3 +58,17 @@ To exit, make a function that returns `True`:
 def exit():
     return True
 ```
+
+**Important:** Remember to add your exit function to the functions list when creating your navigation menu.
+
+For example:
+
+```python
+Example = TuiNavigation.Tuiprogram(
+    ["example1", "example2", "Exit"],
+    [example1_func, example2_func, exit],
+    "bold green",
+    "bold white",
+    "bold blue"
+)
+```
