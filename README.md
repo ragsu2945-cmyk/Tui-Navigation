@@ -35,7 +35,7 @@ Usage is pretty simple. These are the arguments you pass to `TuiNavigation.Tuipr
 ```python
 Example = TuiNavigation.Tuiprogram(
     ["example1", "example2", "example3"],
-    [example1_func, example2_func, example3_func],
+    [example1_func, example2_func, exit],
     "bold green",
     "bold white",
     "bold blue"
