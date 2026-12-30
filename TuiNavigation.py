@@ -63,7 +63,7 @@ class Tuiprogram:
         
         
                
-                
+# these are the tests of the program so thats why they are here               
 #def hola():
 #    print("hola how ya doin")
 #def boom_boom_exit():
