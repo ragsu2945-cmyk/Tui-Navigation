@@ -14,43 +14,41 @@ class Tuiprogram:
         self.moves = 0
         
     def draw(self):
-        lines = []
-    
-        for i, options in enumerate(self.option):
+        for i , options in enumerate(self.option):
             if i == self.nav:
-                lines.append(Text.from_markup(
-                    f"[{self.arrow_color}]==>[/] "
-                    f"[{self.selected_option_color}]{options}"
-                ))
+                print(f"[{self.arrow_color}]==>[/] [{self.selected_option_color}]{options}")
             else:
-                lines.append(Text.from_markup(
-                    f"    [{self.unselect_option_color}]{options}"
-                ))
-    
-        return Group(*lines)
+                print(f"    [{self.unselect_option_color}]{options}")
     def notdone(self):
         pass
     def navigation(self):
-        with Live(self.draw(), console=console, screen=False) as live:
-            while True:
-                key = readchar.readkey()
-    
-                if key == readchar.key.DOWN:
-                    self.nav += 1
-                    self.moves += 1
-    
-                elif key == readchar.key.UP:
-                    self.nav -= 1
-                    self.moves += 1
-    
-                elif key == readchar.key.ENTER:
-                    if self.btn_logic():
-                        break
-    
-                if self.nav >= len(self.option) or self.nav < 0:
-                    self.nav = 0
+        while True:
+            if self.moves == 0:
+                self.draw()
 
-            live.update(self.draw())
+            key = readchar.readkey()
+            
+            
+            
+            #nav = 0
+
+            system('clear')
+
+            
+            if key == readchar.key.DOWN:
+                #print("keydown")
+                self.nav += 1
+                self.moves += 1
+            elif key == readchar.key.UP:
+                #print("keyup")
+                self.nav -= 1
+                self.moves += 1
+            elif key == readchar.key.ENTER:
+                if self.btn_logic():
+                    break
+            if self.nav > len(self.option) - 1 or 0 > self.nav:
+                self.nav = 0
+            self.draw()
     def btn_logic(self):
         #old dinosaur poop
         #if self.nav == 0:
@@ -77,6 +75,4 @@ class Tuiprogram:
 #test.draw()
 #test.navigation()
         
- #[hola,movings,notdone,boom_boom_exit]       
-        
-
+ #[hola,movings,notdone,boom_boom_exit]
